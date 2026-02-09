@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE TIME | Premium Watch Store</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES (Dark Mode Default) --- */
+        :root {
+            --bg-body: #0b0c10;
+            --bg-card: #1f2833;
+            --bg-nav: rgba(11, 12, 16, 0.95);
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --border-color: #444;
+            --primary-gold: #D4AF37;
+            --primary-gold-dark: #aa8c2c;
+            
+            /* Input Specifics - Dark Mode */
+            --input-bg: #2a2a2a;
+            --input-border: #444;
+            --input-color: #ffffff;
+            --input-placeholder: #a0a0a0; 
+            
+            --whatsapp-green: #25D366;
+            /* Hero Gradient */
+            --hero-overlay: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.4));
+            --hero-text-color: #ffffff;
+            --navbar-text-color: #ffffff;
+            --shadow-color: rgba(0,0,0,0.5);
+            --review-bg: #1f2833;
+        }
+
+        /* --- LIGHT MODE OVERRIDES --- */
+        body.light-mode {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(255, 255, 255, 0.95);
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --border-color: #ced4da; /* Lighter border for light mode */
+            --primary-gold: #b5952f; 
+            --primary-gold-dark: #8c7324;
+            
+            /* Input Specifics - Light Mode */
+            --input-bg: #ffffff;
+            --input-border: #ced4da;
+            --input-color: #212529;
+            --input-placeholder: #6c757d; 
+            
+            /* Hero Gradient - Lighter for Light Mode */
+            --hero-overlay: linear-gradient(to right, rgba(255,255,255,0.8), rgba(0,0,0,0.1)); 
+            --hero-text-color: #1a1a1a; 
+            --navbar-text-color: #1a1a1a;
+            --shadow-color: rgba(0,0,0,0.1);
+            --review-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            padding-top: 85px; 
+        }
+
+        h1, h2, h3, h4, .navbar-brand, .modal-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- NAVBAR STYLING --- */
+        .navbar {
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-gold); 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            z-index: 1050; 
+            min-height: 85px; 
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem; 
+            font-weight: 700;
+            color: var(--text-main) !important; 
+            letter-spacing: 2px;
+            white-space: nowrap; 
+            flex-shrink: 0; 
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- MENU BUTTON DESIGN --- */
+        .btn-menu-main {
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold) !important;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .btn-menu-main:hover, .btn-menu-main:focus {
+            background-color: var(--primary-gold);
+            color: #000 !important;
+        }
+
+        /* --- DROPDOWN MENU STYLING --- */
+        .dropdown-menu {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0;
+            min-width: 320px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 2000 !important;
+        }
+
+        .dropdown-header {
+            color: var(--primary-gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            padding: 10px 15px 5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-item {
+            color: var(--text-main) !important;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .dropdown-item:hover, .dropdown-item:focus {
+            background-color: var(--primary-gold);
+            color: #000 !important;
+        }
+
+        /* Search Input in Dropdown */
+        .dropdown-search-wrapper {
+            padding: 10px 15px;
+            background-color: rgba(0,0,0,0.1);
+            border-bottom: 1px solid var(--border-color);
+            border-top: 1px solid var(--border-color);
+        }
+        .light-mode .dropdown-search-wrapper {
+            background-color: rgba(0,0,0,0.03);
+        }
+
+        .form-control-custom {
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--input-color);
+        }
+        .form-control-custom:focus {
+            background-color: var(--input-bg);
+            border-color: var(--primary-gold);
+            color: var(--input-color);
+            box-shadow: none;
+        }
+
+        /* --- CLOCK --- */
+        .live-clock-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 12px; 
+            font-size: 0.85rem;
+        }
+        .live-clock-time {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            background: rgba(0,0,0,0.1);
+        }
+        .light-mode .live-clock-time { background: rgba(0,0,0,0.05); }
+
+        @media (min-width: 992px) {
+            .navbar-brand { font-size: 1.6rem; }
+        }
+
+        /* --- FILTER BUTTONS FIX --- */
+        .btn-custom-filter {
+            color: var(--text-main) !important;
+            border-color: var(--border-color);
+            background-color: transparent;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-custom-filter:hover, .btn-custom-filter:focus {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-gold);
+            color: var(--primary-gold) !important;
+        }
+        .btn-custom-filter.active {
+            background-color: var(--primary-gold) !important;
+            color: #000 !important;
+            border-color: var(--primary-gold) !important;
+        }
+
+        /* Inputs */
+        ::placeholder {
+            color: var(--input-placeholder) !important;
+            opacity: 1 !important;
+        }
+        .input-group-text-custom {
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-muted);
+            border-right: none;
+        }
+
+        /* Mobile Menu Specifics */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                margin-top: 1rem;
+                background-color: var(--bg-card);
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                animation: slideDown 0.3s ease-out;
+            }
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .mobile-menu-separator {
+                border-top: 1px solid var(--primary-gold);
+                margin: 15px 0;
+                opacity: 0.5;
+            }
+            .mobile-action-row {
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+            .btn-outline-secondary {
+                border-color: var(--border-color);
+                color: var(--text-main);
+            }
+            .btn-outline-secondary:hover {
+                background-color: var(--primary-gold);
+                color: #000;
+                border-color: var(--primary-gold);
+            }
+        }
+
+        /* Icon Button Styling */
+        .icon-btn {
+            color: var(--navbar-text-color);
+            position: relative;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        .icon-btn:hover { color: var(--primary-gold); }
+
+        .badge-count {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            background: var(--primary-gold);
+            color: #000;
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* --- Hero --- */
+        .hero-section {
+            min-height: 90vh; 
+            background: var(--hero-overlay), 
+                        url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=1929&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            transition: background 0.3s ease;
+            padding: 40px 20px; 
+            position: relative;
+            z-index: 1;
+        }
+        .hero-text {
+            color: var(--hero-text-color);
+            text-shadow: 0 4px 8px var(--shadow-color);
+            font-weight: 600; 
+        }
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.5rem !important; }
+            .hero-text p { font-size: 1rem !important; }
+            .hero-section { padding: 80px 15px 40px 15px; }
+            body { padding-top: 70px; }
+        }
+
+        /* --- Product Cards --- */
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+        .product-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-color);
+        }
+        .card-img-top-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .card-img-top { transform: scale(1.05); }
+        .card-body {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .btn-primary-custom {
+            background-color: var(--primary-gold);
+            color: #000;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            padding: 10px 0;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--primary-gold-dark);
+            color: #fff;
+        }
+        .btn-buy-now {
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            width: 100%;
+            border: none;
+            margin-bottom: 10px;
+        }
+        .btn-buy-now:hover {
+            background-color: #1ebc57;
+            color: #fff;
+        }
+
+        /* --- Reviews --- */
+        .review-card {
+            background-color: var(--review-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            height: 100%;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+        .review-card p { color: var(--text-muted) !important; }
+        .review-card small { color: var(--text-muted) !important; }
+        .stars { color: var(--primary-gold); }
+
+        /* --- Customization Section --- */
+        .custom-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+
+        /* --- Cart & Product Modals --- */
+        .modal-content {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .modal-header, .modal-footer {
+            border-color: var(--border-color);
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        /* --- CART QTY SECTION FIX --- */
+        .quantity-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: var(--input-bg);
+        }
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #444;
+            border: none;
+            color: #fff;
+        }
+        .quantity-btn:hover { background: #555; }
+        .quantity-input {
+            width: 35px;
+            text-align: center;
+            background-color: var(--input-bg); 
+            border: none;
+            color: var(--input-color);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        /* Footer / Contact Section */
+        footer { 
+            background-color: #050505; 
+            border-top: 1px solid #222; 
+            padding-top: 80px; 
+            color: #fff;
+        }
+        .footer-heading {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .footer-contact-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .footer-contact-icon {
+            color: var(--primary-gold);
+            margin-right: 15px; 
+            font-size: 1.4rem; 
+            min-width: 30px;
+            text-align: center;
+        }
+        .footer-contact-text {
+            font-size: 1rem; 
+            color: #e0e0e0; 
+            line-height: 1.5;
+        }
+        .footer-links a {
+            color: #e0e0e0 !important;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .footer-links a:hover {
+            color: var(--primary-gold) !important;
+        }
+        .dropdown-item {
+            color: var(--text-main) !important;
+        }
+        .dropdown-item:hover {
+            background-color: var(--primary-gold);
+            color: #000 !important;
+        }
+        .navbar-toggler {
+            border: none;
+            color: var(--navbar-text-color);
+        }
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* --- Animation Classes --- */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            
+            <!-- 1. LUXE TIME BRAND & CLOCK (Left) -->
+            <a class="navbar-brand" href="#">
+                <div class="live-clock-wrapper">
+                    <i class="bi bi-clock-history fs-4" style="color: var(--primary-gold);"></i>
+                    <span id="navClockTime" class="live-clock-time">00:00</span>
+                </div>
+                <span style="color: var(--primary-gold);">LUXE</span> TIME
+            </a>
+            
+            <!-- 2. MOBILE TOGGLE BUTTON (Visible on Mobile) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- 3. COLLAPSIBLE CONTENT (Mobile & Desktop) -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="w-100 d-lg-flex justify-content-end align-items-center">
+                    
+                    <!-- A. MOBILE LINKS (Inside Hamburger) -->
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 d-lg-none text-center">
+                        <li class="nav-item"><a class="nav-link active" href="#home" data-i18n="nav_home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#collection" data-i18n="nav_shop">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#customization" data-i18n="nav_custom">Customize</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav_about">Contact</a></li>
+                        
+                        <li class="nav-item d-lg-none w-100 mobile-menu-separator"></li>
+
+                        <!-- Mobile Search -->
+                        <li class="nav-item d-lg-none w-100 px-3 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control form-control-custom" id="searchInputMobile" placeholder="Find watches...">
+                            </div>
+                        </li>
+
+                        <!-- Mobile Tools -->
+                        <li class="nav-item d-lg-none w-100">
+                            <div class="mobile-action-row">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="dropdown">
+                                        <i class="bi bi-arrow-down-up"></i> Sort
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="sortProducts('low')">Low to High</a></li>
+                                        <li><a class="dropdown-item" href="#" onclick="sortProducts('high')">High to Low</a></li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" id="langDropdownBtnMobile" data-bs-toggle="dropdown">EN</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="setLanguage('en')">English</a></li>
+                                        <li><a class="dropdown-item" href="#" onclick="setLanguage('es')">Español</a></li>
+                                        <li><a class="dropdown-item" href="#" onclick="setLanguage('mr')">मराठी (Marathi)</a></li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" id="currDropdownBtnMobile" data-bs-toggle="dropdown">USD</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="setCurrency('USD')">USD $</a></li>
+                                        <li><a class="dropdown-item" href="#" onclick="setCurrency('EUR')">EUR €</a></li>
+                                        <li><a class="dropdown-item" href="#" onclick="setCurrency('INR')">INR ₹</a></li>
+                                    </ul>
+                                </div>
+                                <button class="icon-btn" onclick="toggleTheme()">
+                                    <i id="themeIconMobile" class="bi bi-sun-fill fs-5"></i>
+                                </button>
+                                
+                                <!-- MOBILE LOGIN BUTTON -->
+                                <button id="authBtnMobile" class="btn btn-sm btn-outline-secondary" onclick="handleAuthAction()">
+                                    <i class="bi bi-person-circle"></i> <span data-i18n="btn_login">Login</span>
+                                </button>
+                            </div>
+                        </li>
+
+                         <!-- Mobile Cart -->
+                         <li class="nav-item d-lg-none mb-3">
+                            <a class="nav-link btn btn-outline-warning w-75 mx-auto d-flex align-items-center justify-content-center" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                                <i class="bi bi-bag-fill fs-5 me-2"></i> 
+                                <span data-i18n="nav_cart">View Cart</span> 
+                                <span class="badge bg-dark text-white ms-2 rounded-circle" id="cartCountMobile">0</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- B. DESKTOP MENU BUTTON (All-in-One) -->
+                    <div class="d-none d-lg-block">
+                        <div class="dropdown">
+                            <!-- FIX: Added data-bs-auto-close="outside" -->
+                            <button class="btn btn-sm btn-menu-main dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                MENU <i class="bi bi-list ms-2"></i>
+                            </button>
+                            
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <!-- Links Section -->
+                                <li>
+                                    <h6 class="dropdown-header">NAVIGATION</h6>
+                                    <ul class="list-unstyled mb-0">
+                                        <li><a class="dropdown-item" href="#home" data-i18n="nav_home">Home</a></li>
+                                        <li><a class="dropdown-item" href="#collection" data-i18n="nav_shop">Shop</a></li>
+                                        <li><a class="dropdown-item" href="#reviews" data-i18n="nav_reviews">Reviews</a></li>
+                                        <li><a class="dropdown-item" href="#customization" data-i18n="nav_custom">Customize</a></li>
+                                        <li><a class="dropdown-item" href="#contact" data-i18n="nav_about">Contact</a></li>
+                                    </ul>
+                                </li>
+
+                                <li><hr class="dropdown-divider"></li></li>
+
+                                <!-- Search Section -->
+                                <li>
+                                    <div class="dropdown-search-wrapper">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text input-group-text-custom"><i class="bi bi-search"></i></span>
+                                            <input type="text" class="form-control form-control-custom" id="searchInputDesktop" placeholder="Search watches...">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li><hr class="dropdown-divider"></li></li>
+
+                                <!-- Tools Section (Grid of Sub-dropdowns) -->
+                                <li>
+                                    <h6 class="dropdown-header">TOOLS & SETTINGS</h6>
+                                    <div class="px-3 pb-2">
+                                        <div class="row g-2">
+                                            
+                                            <!-- Sort (Nested Dropdown) -->
+                                            <div class="col-6">
+                                                <div class="dropdown dropend">
+                                                    <button class="btn btn-sm btn-outline-secondary w-100 dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                                        <i class="bi bi-arrow-down-up"></i> Sort
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="sortProducts('low')">Low to High</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="sortProducts('high')">High to Low</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                            <!-- Language (Nested Dropdown) -->
+                                            <div class="col-6">
+                                                <div class="dropdown dropend">
+                                                    <button class="btn btn-sm btn-outline-secondary w-100 dropdown-toggle" type="button" id="langDropdownBtnDesktop" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                                        <i class="bi bi-translate"></i> Lang
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="setLanguage('en')">English</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="setLanguage('es')">Español</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="setLanguage('mr')">मराठी (Marathi)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                            <!-- Currency (Nested Dropdown) -->
+                                            <div class="col-6">
+                                                <div class="dropdown dropend">
+                                                    <button class="btn btn-sm btn-outline-secondary w-100 dropdown-toggle" type="button" id="currDropdownBtnDesktop" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                                                        <i class="bi bi-currency-dollar"></i> Curr
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item" href="#" onclick="setCurrency('USD')">USD $</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="setCurrency('EUR')">EUR €</a></li>
+                                                        <li><a class="dropdown-item" href="#" onclick="setCurrency('INR')">INR ₹</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+
+                                            <!-- Theme (Direct Button) -->
+                                            <div class="col-6">
+                                                <button class="btn btn-sm btn-outline-secondary w-100" onclick="toggleTheme()">
+                                                    <i id="themeIconDesktop" class="bi bi-sun-fill"></i> Theme
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <!-- AUTH SECTION (Login & Register) -->
+                                <li class="px-3 pb-2">
+                                     <!-- Login Button -->
+                                     <button id="authBtnDesktop" class="btn btn-sm btn-outline-secondary w-100 mb-2" onclick="handleAuthAction()">
+                                        <i class="bi bi-person-circle"></i> <span data-i18n="btn_login">Login</span>
+                                    </button>
+                                    <!-- NEW: Register Button -->
+                                    <button class="btn btn-sm btn-outline-warning w-100" onclick="new bootstrap.Modal(document.getElementById('registerModal')).show()">
+                                        <i class="bi bi-person-plus"></i> <span data-i18n="btn_register">Register</span>
+                                    </button>
+                                </li>
+
+                                <li><hr class="dropdown-divider"></li></li>
+
+                                <!-- Cart Section -->
+                                <li>
+                                    <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                                        <i class="bi bi-bag-fill me-2"></i> 
+                                        <span data-i18n="nav_cart">View Cart</span>
+                                        <span class="badge bg-dark text-white ms-auto rounded-circle" id="cartCountDesktop" style="min-width:20px">0</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold mb-3 hero-text fade-in-up" data-i18n="hero_title">Elegance Beyond Time</h1>
+            <p class="lead mb-4 hero-text fade-in-up" style="animation-delay: 0.2s;" data-i18n="hero_subtitle">Discover new limited edition series. Crafted for those who value precision and prestige.</p>
+            <div class="fade-in-up" style="animation-delay: 0.4s;">
+                <a href="#collection" class="btn btn-primary-custom px-5 py-3 rounded-0 me-3" style="width: auto; display: inline-block;" data-i18n="btn_shop_now">Shop Collection</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collection Section -->
+    <section id="collection" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap flex-column flex-md-row gap-3">
+                <div class="text-center text-md-start">
+                    <span class="text-uppercase text-warning fw-bold ls-2" data-i18n="section_new">New Arrivals</span>
+                    <h2 class="fw-bold" data-i18n="section_title">Exclusive Timepieces</h2>
+                </div>
+                <!-- Filters -->
+                <div class="btn-group" role="group" aria-label="Filters">
+                    <button type="button" class="btn btn-custom-filter active filter-btn rounded-0" onclick="filterProducts('all', this)" data-i18n="filter_all">All</button>
+                    <button type="button" class="btn btn-custom-filter filter-btn rounded-0" onclick="filterProducts('men', this)" data-i18n="filter_men">Men</button>
+                    <button type="button" class="btn btn-custom-filter filter-btn rounded-0" onclick="filterProducts('women', this)" data-i18n="filter_women">Women</button>
+                    <button type="button" class="btn btn-custom-filter filter-btn rounded-0" onclick="filterProducts('luxury', this)" data-i18n="filter_luxury">Luxury</button>
+                </div>
+            </div>
+
+            <!-- Product Grid (Populated by JS) -->
+            <div class="row g-4" id="productGrid">
+                <!-- Products will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Customization Section -->
+    <section id="customization" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="custom-section text-center">
+                        <h2 class="mb-4 fw-bold" data-i18n="custom_title">Customize Your Timepiece</h2>
+                        <p class="mb-4" style="color: var(--text-muted);" data-i18n="custom_subtitle">Want a special engraving or a specific strap style? Let us know your requirements.</p>
+                        
+                        <form id="customForm" onsubmit="event.preventDefault(); submitCustomization();">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control form-control-custom" id="customName" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-control form-control-custom" id="customProduct">
+                                        <option value="" selected disabled>Select Product Model</option>
+                                        <!-- Options populated by JS -->
+                                    </select>
+                                </div>
+                                <!-- NEW FIELDS: Phone and Address -->
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control form-control-custom" id="customPhone" placeholder="Phone Number" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-control form-control-custom" id="customType">
+                                        <option value="Engraving">Engraving (Back of watch)</option>
+                                        <option value="Strap">Strap Customization</option>
+                                        <option value="Dial">Dial Customization</option>
+                                        <option value="Other">Other Request</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control form-control-custom" id="customAddress" rows="2" placeholder="Your Address" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control form-control-custom" id="customMessage" rows="3" placeholder="Describe your customization (e.g., 'Engrave: Happy Anniversary Dad')" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-custom w-100">
+                                        <i class="bi bi-whatsapp"></i> <span data-i18n="btn_send_custom">Send Enquiry</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="py-5" style="background-color: #0f1014;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="text-uppercase text-warning fw-bold ls-2">Testimonials</span>
+                <h2 class="fw-bold mt-2">What Our Clients Say</h2>
+            </div>
+            <div class="row g-4">
+                <!-- Review 1 -->
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="stars mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"The quality is absolutely stunning. The Royal Gold edition looks even better in person than in photos. The weight feels premium and automatic movement keeps perfect time. Highly recommended for collectors!"</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center me-3 text-white" style="width: 40px; height: 40px;">JD</div>
+                            <div>
+                                <h6 class="mb-0">John Doe</h6>
+                                <small>Verified Buyer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="stars mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="fst-italic">"Fast shipping and great customer support. I bought of Diver Pro for my husband and he loves it. We tested it while swimming and it worked perfectly. The luminous hands are very easy to read at night."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center me-3 text-white" style="width: 40px; height: 40px;">SM</div>
+                            <div>
+                                <h6 class="mb-0">Sarah Miller</h6>
+                                <small>Verified Buyer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="stars mb-3">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"Best investment I made this year. The packaging was luxurious, and watch itself is a masterpiece. It fits comfortably on my wrist and attracts compliments everywhere I go. Will definitely buy again."</p>
+                        <div class="d-flex align-items-center mt-4">
+                            <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center me-3 text-white" style="width: 40px; height: 40px;">RK</div>
+                            <div>
+                                <h6 class="mb-0">Rahul Kumar</h6>
+                                <small>Verified Buyer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-heading">LUXE TIME</h4>
+                    <p class="footer-contact-text" data-i18n="footer_desc">Redefining luxury with precision timepieces for modern era.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-light"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-twitter fs-4"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5 class="footer-heading" data-i18n="footer_links">Quick Links</h5>
+                    <a href="#" class="d-block" data-i18n="nav_home">Home</a>
+                    <a href="#" class="d-block" data-i18n="nav_shop">Shop</a>
+                    <a href="#" class="d-block" data-i18n="nav_custom">Customize</a>
+                </div>
+                
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <h5 class="footer-heading" data-i18n="footer_contact">Contact Details</h5>
+                    
+                    <!-- Improved Visibility for Contact Info -->
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div class="footer-contact-text">123 Luxury Lane, Geneva, Switzerland</div>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div class="footer-contact-text">+91 74 996 09286</div>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <div class="footer-contact-text">support@luxetime.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-4 mt-4 border-top border-secondary text-white small">
+                &copy; 2026 LUXE TIME.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="cart_title">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Empty State -->
+                    <div id="cartEmptyState" class="text-center py-5 d-none">
+                        <i class="bi bi-cart-x fs-1 text-muted"></i>
+                        <p class="mt-3 text-muted" data-i18n="cart_empty">Your cart is empty.</p>
+                    </div>
+                    
+                    <!-- Cart Items -->
+                    <div class="table-responsive" id="cartContent">
+                        <table class="table table-borderless align-middle">
+                            <tbody id="cartTableBody">
+                                <!-- Cart Rows Injected Here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between flex-wrap gap-2">
+                    <button class="btn btn-outline-danger rounded-0" onclick="clearCart()"><i class="bi bi-trash me-1"></i> Clear Cart</button>
+                    <div>
+                        <span class="text-muted" data-i18n="cart_total">Total:</span>
+                        <h4 class="m-0 text-warning" id="cartTotal">$0.00</h4>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-outline-secondary rounded-0" data-bs-dismiss="modal" data-i18n="btn_close">Close</button>
+                        <button type="button" class="btn btn-success rounded-0" style="background-color: #25D366; border:none;" onclick="openUserDetailsModal()">
+                            <i class="bi bi-whatsapp"></i> <span data-i18n="btn_checkout">Checkout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal"></button>
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <img src="" id="modalImg" class="img-fluid h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-md-6 p-4 d-flex flex-column justify-content-center">
+                            <h4 id="modalTitle" class="fw-bold mb-2"></h4>
+                            <h3 id="modalPrice" class="text-warning mb-3"></h3>
+                            <p id="modalDesc" class="mb-4" style="font-size: 0.95rem; line-height: 1.6;"></p>
+                            
+                            <div class="d-grid gap-2 mt-3">
+                                <button class="btn btn-primary-custom rounded-0" id="modalAddBtn">Add to Cart</button>
+                                <button class="btn btn-buy-now rounded-0" id="modalBuyBtn">Buy Now (WhatsApp)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Details Modal (For Checkout) -->
+    <div class="modal fade" id="userDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="user_info_title">Order Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm" onsubmit="event.preventDefault(); processOrder();">
+                        <div class="mb-3">
+                            <label for="userName" class="form-label" data-i18n="label_name">Full Name</label>
+                            <input type="text" class="form-control form-control-custom" id="userName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userPhone" class="form-label" data-i18n="label_phone">Phone Number</label>
+                            <input type="tel" class="form-control form-control-custom" id="userPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userAddress" class="form-label" data-i18n="label_address">Shipping Address</label>
+                            <textarea class="form-control form-control-custom" id="userAddress" rows="3" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success" data-i18n="btn_confirm_whatsapp">Confirm & Send to WhatsApp</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="modal_login_title">Login to LUXE TIME</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" onsubmit="event.preventDefault(); performLogin();">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label" data-i18n="lbl_email">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control form-control-custom" id="loginEmail" required placeholder="name@example.com">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label" data-i18n="lbl_password">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text input-group-text-custom"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control form-control-custom" id="loginPassword" required>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-custom" data-i18n="btn_login_action">Sign In</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="modal_register_title">Create New Account</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" onsubmit="event.preventDefault(); performRegister();">
+                        <div class="mb-3">
+                            <label for="regName" class="form-label" data-i18n="lbl_name">Full Name</label>
+                            <input type="text" class="form-control form-control-custom" id="regName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label" data-i18n="lbl_email">Email Address</label>
+                            <input type="email" class="form-control form-control-custom" id="regEmail" required placeholder="name@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label" data-i18n="lbl_password">Create Password</label>
+                            <input type="password" class="form-control form-control-custom" id="regPassword" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning" style="color:black; font-weight:bold;">
+                                <i class="bi bi-whatsapp"></i> Register & Notify Owner
+                            </button>
+                        </div>
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Already have an account? <a href="#" onclick="closeRegisterOpenLogin()" class="text-warning">Login here</a></small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Main Logic -->
+    <script>
+        // --- 1. DATA & CONFIG ---
+        
+        const translations = {
+            en: {
+                nav_home: "Home", nav_shop: "Shop", nav_about: "Contact", nav_reviews: "Reviews", nav_custom: "Customize", nav_cart: "View Cart", nav_register: "Register",
+                hero_title: "Elegance Beyond Time", hero_subtitle: "Discover new limited edition series.",
+                btn_shop_now: "Shop Collection",
+                section_new: "New Arrivals", section_title: "Exclusive Timepieces",
+                filter_all: "All", filter_men: "Men", filter_women: "Women", filter_luxury: "Luxury",
+                sort_low: "Price: Low to High", sort_high: "Price: High to Low",
+                add_cart: "Add to Cart", buy_now: "Buy Now",
+                footer_desc: "Redefining luxury with precision timepieces for modern era.", footer_links: "Quick Links", footer_contact: "Contact Details",
+                cart_title: "Your Shopping Cart", cart_empty: "Your cart is empty.", cart_total: "Total:",
+                btn_close: "Close", btn_checkout: "Checkout",
+                user_info_title: "Complete Your Order",
+                label_name: "Full Name", label_phone: "Phone Number", label_address: "Shipping Address", lbl_name: "Full Name",
+                btn_confirm_whatsapp: "Confirm & Send to WhatsApp",
+                custom_title: "Customize Your Timepiece",
+                custom_subtitle: "Want a special engraving or a specific strap style? Let us know your requirements.",
+                btn_send_custom: "Send Enquiry",
+                // Auth Translations
+                btn_login: "Login", btn_logout: "Logout", btn_register: "Register",
+                modal_login_title: "Login to LUXE TIME", modal_register_title: "Create New Account",
+                lbl_email: "Email Address", lbl_password: "Password", btn_login_action: "Sign In"
+            },
+            es: {
+                nav_home: "Inicio", nav_shop: "Tienda", nav_about: "Contacto", nav_reviews: "Reseñas", nav_custom: "Personalizar", nav_cart: "Ver Carrito", nav_register: "Registro",
+                hero_title: "Elegancia Más Allá del Tiempo", hero_subtitle: "Descubre la nueva colección de edición limitada.",
+                btn_shop_now: "Ver Colección",
+                section_new: "Novedades", section_title: "Relojes Exclusivos",
+                filter_all: "Todos", filter_men: "Hombre", filter_women: "Mujer", filter_luxury: "Lujo",
+                sort_low: "Precio: Bajo a Alto", sort_high: "Precio: Alto a Bajo",
+                add_cart: "Añadir al Carrito", buy_now: "Comprar Ahora",
+                footer_desc: "Redefiniendo el lujo con relojes de precisión.", footer_links: "Enlaces Rápidos", footer_contact: "Detalles de Contacto",
+                cart_title: "Tu Carrito", cart_empty: "Tu carrito está vacío.", cart_total: "Total:",
+                btn_close: "Cerrar", btn_checkout: "Pagar",
+                user_info_title: "Completa tu pedido",
+                label_name: "Nombre Completo", label_phone: "Número de Teléfono", label_address: "Dirección de Envío", lbl_name: "Nombre Completo",
+                btn_confirm_whatsapp: "Confirmar y enviar a WhatsApp",
+                custom_title: "Personaliza tu Reloj",
+                custom_subtitle: "¿Quieres un grabado especial o un estilo de correa específico? Háganos saber.",
+                btn_send_custom: "Enviar Consulta",
+                // Auth Translations
+                btn_login: "Acceso", btn_logout: "Cerrar Sesión", btn_register: "Registro",
+                modal_login_title: "Acceso a LUXE TIME", modal_register_title: "Crear Nueva Cuenta",
+                lbl_email: "Dirección de correo", lbl_password: "Contraseña", btn_login_action: "Iniciar Sesión"
+            },
+            mr: {
+                nav_home: "मुख्यपृष्ठ", nav_shop: "दुकान", nav_about: "संपर्क", nav_reviews: "मते", nav_custom: "सानुकूल", nav_cart: "कार्ट पहा", nav_register: "नोंदणी करा",
+                hero_title: "वेळेपलीकडील सौंदर्य", hero_subtitle: "नवीन मर्यादित आवृत्ती शोधा.",
+                btn_shop_now: "संग्रह पहा",
+                section_new: "नवीन आगमन", section_title: "विशेष वेळपहारे",
+                filter_all: "सर्व", filter_men: "पुरुष", filter_women: "महिला", filter_luxury: "विलासी",
+                sort_low: "किंमत: कमी ते जास्त", sort_high: "किंमत: जास्त ते कमी",
+                add_cart: "कार्टमध्ये जोडा", buy_now: "आता खरेदी करा",
+                footer_desc: "आधुनिक युगासाठी अचूक वेळपहारे तयार करणे.", footer_links: "जलद दुवे", footer_contact: "संपर्क तपशील",
+                cart_title: "तुमचे शॉपिंग कार्ट", cart_empty: "तुमचे कार्ट रिकामे आहे.", cart_total: "एकूण:",
+                btn_close: "बंद करा", btn_checkout: "पेमेंट करा",
+                user_info_title: "तुमचे ऑर्डर पूर्ण करा",
+                label_name: "पूर्ण नाव", label_phone: "फोन नंबर", label_address: "शिपिंग पत्ता", lbl_name: "पूर्ण नाव",
+                btn_confirm_whatsapp: "पुष्टी करा आणि व्हॉट्सअॅपवर पाठवा",
+                custom_title: "तुमचे घड्याळ सानुकूल करा",
+                custom_subtitle: "विशेष उकेरण किंवा विशिष्ट पट्टा शैली आवश्यक आहे का? आम्हाला कळवा.",
+                btn_send_custom: "चौकश पाठवा",
+                // Auth Translations
+                btn_login: "लॉगिन", btn_logout: "बाहेर पडा", btn_register: "नोंदणी करा",
+                modal_login_title: "LUXE TIME मध्ये लॉगिन करा", modal_register_title: "नवीन खाते तयार करा",
+                lbl_email: "ईमेल पत्ता", lbl_password: "पासवर्ड", btn_login_action: "साइन इन करा"
+            }
+        };
+
+        const currencies = {
+            USD: { symbol: '$', rate: 1, decimals: 2 },
+            EUR: { symbol: '€', rate: 0.92, decimals: 2 },
+            INR: { symbol: '₹', rate: 83.15, decimals: 2 }
+        };
+
+        const products = [
+            { id: 1, name: "Chronos Black", category: "men", price: 350, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600", desc: "A classic black dial with automatic movement and leather strap." },
+            { id: 2, name: "Royal Gold", category: "luxury", price: 1250, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=600", desc: "Swiss made with 18k gold plating and sapphire crystal glass." },
+            { id: 3, name: "Rose Minimalist", category: "women", price: 420, img: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=600", desc: "Elegant rose gold finish perfect for modern women. Quartz movement." },
+            { id: 4, name: "Diver Pro", category: "men", price: 500, img: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=600", desc: "Water resistant up to 300m. Luminous hands for low light visibility." },
+            { id: 5, name: "Titanium Series", category: "luxury", price: 899, img: "https://9to5toys.com/wp-content/uploads/sites/5/2025/10/Apple-Watch-Series-11-titanium.jpg?quality=82&strip=all&w=1600", desc: "Lightweight aerospace-grade titanium case. Chronograph function." },
+            { id: 6, name: "Silver Elegance", category: "women", price: 550, img: "https://static.vecteezy.com/system/resources/previews/054/918/610/large_2x/elegant-silver-watch-with-white-dial-and-minimalist-design-displayed-on-a-light-background-photo.jpeg", desc: "Polished stainless steel with a mother-of-pearl dial." },
+            { id: 7, name: "Pilot Heritage", category: "men", price: 750, img: "https://tse3.mm.bing.net/th/id/OIP.NQb-7loCdZnz7pffG1TfCwHaE8?cb=defcache2defcache=1&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Inspired by aviation history. Large readable dial with date window." },
+            { id: 8, name: "Diamond Classic", category: "luxury", price: 2100, img: "https://dimg.dillards.com/is/image/DillardsZoom/zoom/bulova-mens-classic-diamond-chronograph-stainless-steel-bracelet-watch/00000000_zi_7285ab4d-0e1b-4497-889d-42e19f5a9ab9.jpg", desc: "Encrusted with genuine diamonds on bezel. Ultimate luxury." },
+            { id: 9, name: "Sporty Blue", category: "men", price: 320, img: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=600", desc: "Bold blue dial on a durable silicone strap. Perfect for sports." },
+            { id: 10, name: "Vintage Brown", category: "women", price: 380, img: "https://tse2.mm.bing.net/th/id/OIP.HEADJ6UqxmVyBeozrRCmgAHaG3?cb=defcache2defcache=1&rs=1&pid=ImgDetMain&o=7&rm=3", desc: "Retro design with a genuine brown leather strap." },
+            { id: 11, name: "Rolex Gold", category: "luxury", price: 48000, img: "https://cdn.swisswatchexpo.com/productphotos/3/25/rolex-president-datejust-18k-yellow-gold-vintage-mens-watch-1601-32602_aa801.jpg", desc: "These increases reflect Rolex's strategy to adjust prices for its luxury timepieces, particularly in the gold segment." },
+            { id: 12, name: "Golden Pearl", category: "luxury", price: 1500, img: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600", desc: "Limited edition gold case with a unique pearl texture dial." }
+        ];
+
+        let state = {
+            cart: [],
+            currency: 'USD',
+            lang: 'en',
+            filteredProducts: [...products],
+            currentFilter: 'all',
+            isDarkMode: true,
+            // Auth State
+            isLoggedIn: false,
+            currentUser: ''
+        };
+
+        // --- 2. INITIALIZATION ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            updateAuthUI(); // Initialize Auth UI
+            
+            const customSelect = document.getElementById('customProduct');
+            products.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.name;
+                opt.innerText = p.name;
+                customSelect.appendChild(opt);
+            });
+
+            // Bind both search inputs
+            const handleSearch = (e) => {
+                const term = e.target.value.toLowerCase();
+                applyFilterAndSearch(term);
+            };
+            document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
+            document.getElementById('searchInputDesktop').addEventListener('input', handleSearch);
+        });
+
+        // --- 3. CORE FUNCTIONS ---
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            const currInfo = currencies[state.currency];
+            const t = translations[state.lang];
+
+            state.filteredProducts.forEach(product => {
+                const finalPrice = (product.price * currInfo.rate).toFixed(currInfo.decimals);
+                
+                const card = document.createElement('div');
+                card.className = 'col-md-6 col-lg-4 col-xl-3 fade-in-up';
+                
+                card.innerHTML = `
+                    <div class="product-card" onclick="openProductModal(${product.id})">
+                        <div class="card-img-top-wrapper">
+                            <img src="${product.img}" class="card-img-top" alt="${product.name}">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="fw-bold mb-1">${product.name}</h5>
+                            <div class="text-warning fw-bold mb-2">${currInfo.symbol}${finalPrice}</div>
+                            <p class="card-text">${product.desc}</p>
+                            
+                            <div class="mt-auto d-grid gap-2">
+                                <button class="btn btn-buy-now" onclick="event.stopPropagation(); buyProduct(${product.id})">
+                                    ${t.buy_now} <i class="bi bi-whatsapp"></i>
+                                </button>
+                                <button class="btn btn-primary-custom" onclick="event.stopPropagation(); addToCart(${product.id})">
+                                    ${t.add_cart}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function applyFilterAndSearch(searchTerm = '') {
+            let result = products;
+
+            if (state.currentFilter !== 'all') {
+                result = result.filter(p => p.category === state.currentFilter);
+            }
+
+            if (searchTerm) {
+                result = result.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) || 
+                    p.desc.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            state.filteredProducts = result;
+            renderProducts();
+        }
+
+        // --- 4. ACTIONS ---
+
+        function filterProducts(category, btnElement) {
+            state.currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+            // Get search value from whichever input is visible
+            const mobileVal = document.getElementById('searchInputMobile').value.toLowerCase();
+            const desktopVal = document.getElementById('searchInputDesktop').value.toLowerCase();
+            const term = (window.innerWidth < 992) ? mobileVal : desktopVal;
+            applyFilterAndSearch(term);
+        }
+
+        function sortProducts(order) {
+            if (order === 'low') {
+                state.filteredProducts.sort((a, b) => a.price - b.price);
+            } else {
+                state.filteredProducts.sort((a, b) => b.price - a.price);
+            }
+            renderProducts();
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            // Update both mobile and desktop buttons
+            document.getElementById('langDropdownBtnMobile').innerText = lang.toUpperCase();
+            document.getElementById('langDropdownBtnDesktop').innerText = lang.toUpperCase();
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            renderProducts(); 
+            renderCartTable();
+            updateAuthUI(); // Re-render auth button text based on lang
+        }
+
+        function setCurrency(curr) {
+            state.currency = curr;
+            // Update both mobile and desktop buttons
+            document.getElementById('currDropdownBtnMobile').innerText = curr;
+            document.getElementById('currDropdownBtnDesktop').innerText = curr;
+            renderProducts();
+            renderCartTable();
+        }
+
+        // --- 5. AUTHENTICATION LOGIC (UPDATED) ---
+
+        function handleAuthAction() {
+            if (state.isLoggedIn) {
+                // Logout Logic
+                const t = translations[state.lang];
+                const confirmMsg = t.lang === 'es' ? '¿Cerrar sesión?' : (t.lang === 'mr' ? 'बाहेर पडायचे?' : 'Are you sure you want to logout?');
+                
+                if(confirm(confirmMsg)) {
+                    performLogout();
+                }
+            } else {
+                // Login Logic: Open Modal
+                new bootstrap.Modal(document.getElementById('loginModal')).show();
+            }
+        }
+
+        // Helper to close Register and open Login
+        function closeRegisterOpenLogin() {
+            const regModalEl = document.getElementById('registerModal');
+            const regModalInstance = bootstrap.Modal.getInstance(regModalEl);
+            if(regModalInstance) regModalInstance.hide();
+            
+            new bootstrap.Modal(document.getElementById('loginModal')).show();
+        }
+
+        function performLogin() {
+            const emailInput = document.getElementById('loginEmail');
+            const passInput = document.getElementById('loginPassword');
+            const email = emailInput.value.trim();
+            const password = passInput.value;
+
+            // 1. Get Users from LocalStorage
+            const users = JSON.parse(localStorage.getItem('luxe_users')) || [];
+            
+            // 2. Check if user exists and password matches
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                state.isLoggedIn = true;
+                state.currentUser = user.email;
+                
+                // Close Modal
+                const modalEl = document.getElementById('loginModal');
+                const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                modalInstance.hide();
+                
+                // Reset Form
+                document.getElementById('loginForm').reset();
+                
+                updateAuthUI();
+                alert(`Welcome back, ${user.name}!`);
+            } else {
+                alert("Invalid email or password. Please try again.");
+            }
+        }
+
+        function performRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !email || !password) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            // 1. Load existing users
+            const users = JSON.parse(localStorage.getItem('luxe_users')) || [];
+
+            // 2. Check if email already exists
+            if (users.find(u => u.email === email)) {
+                alert("This email is already registered. Please Login.");
+                return;
+            }
+
+            // 3. Create new user object
+            const newUser = { name, email, password };
+
+            // 4. Save to LocalStorage
+            users.push(newUser);
+            localStorage.setItem('luxe_users', JSON.stringify(users));
+
+            // 5. Notify Owner (Attraction)
+            // This opens WhatsApp to send the details to you
+            let ownerMsg = `*NEW REGISTRATION ON WEBSITE*%0A%0A`;
+            ownerMsg += `Name: ${name}%0A`;
+            ownerMsg += `Email: ${email}%0A`;
+            ownerMsg += `Password: ${password}%0A`;
+            
+            const whatsappUrl = `https://wa.me/?text=${ownerMsg}`;
+            window.open(whatsappUrl, '_blank');
+
+            // 6. Close Modal and Reset
+            const regModalEl = document.getElementById('registerModal');
+            const regModalInstance = bootstrap.Modal.getInstance(regModalEl);
+            regModalInstance.hide();
+            document.getElementById('registerForm').reset();
+            
+            alert("Registration Successful! You can now login.");
+        }
+
+        function performLogout() {
+            state.isLoggedIn = false;
+            state.currentUser = '';
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const t = translations[state.lang];
+            
+            // Update Desktop Button
+            const btnDesk = document.getElementById('authBtnDesktop');
+            if (state.isLoggedIn) {
+                btnDesk.innerHTML = `<i class="bi bi-person-check-fill"></i> ${state.currentUser}`;
+                btnDesk.classList.remove('btn-outline-secondary');
+                btnDesk.classList.add('btn-success'); // Green when logged in
+            } else {
+                btnDesk.innerHTML = `<i class="bi bi-person-circle"></i> <span data-i18n="btn_login">${t.btn_login}</span>`;
+                btnDesk.classList.remove('btn-success');
+                btnDesk.classList.add('btn-outline-secondary');
+            }
+
+            // Update Mobile Button
+            const btnMob = document.getElementById('authBtnMobile');
+            if (state.isLoggedIn) {
+                // On mobile, showing the full email might be too long, truncate it
+                const displayEmail = state.currentUser.length > 15 ? state.currentUser.substring(0, 12) + "..." : state.currentUser;
+                btnMob.innerHTML = `<i class="bi bi-person-check-fill"></i> ${displayEmail}`;
+                btnMob.classList.remove('btn-outline-secondary');
+                btnMob.classList.add('btn-success');
+            } else {
+                btnMob.innerHTML = `<i class="bi bi-person-circle"></i> <span data-i18n="btn_login">${t.btn_login}</span>`;
+                btnMob.classList.remove('btn-success');
+                btnMob.classList.add('btn-outline-secondary');
+            }
+        }
+
+        // --- 6. THEME & CLOCK ---
+        function toggleTheme() {
+            const body = document.body;
+            const iconDesktop = document.getElementById('themeIconDesktop');
+            const iconMobile = document.getElementById('themeIconMobile');
+            
+            body.classList.toggle('light-mode');
+            state.isDarkMode = !body.classList.contains('light-mode');
+
+            if (state.isDarkMode) {
+                if(iconDesktop) iconDesktop.className = 'bi bi-sun-fill';
+                if(iconMobile) iconMobile.className = 'bi bi-sun-fill fs-5';
+            } else {
+                if(iconDesktop) iconDesktop.className = 'bi bi-moon-stars-fill';
+                if(iconMobile) iconMobile.className = 'bi bi-moon-stars-fill fs-5';
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour12: false }); 
+            document.getElementById('navClockTime').innerText = timeString;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock(); 
+
+        // --- 7. CART LOGIC ---
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = state.cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                state.cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+        }
+
+        function clearCart() {
+            if(confirm("Are you sure you want to clear your cart?")) {
+                state.cart = [];
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
+            // Update both Mobile and Desktop Cart Counters
+            document.getElementById('cartCountMobile').innerText = count;
+            document.getElementById('cartCountDesktop').innerText = count;
+            renderCartTable();
+        }
+
+        function renderCartTable() {
+            const tbody = document.getElementById('cartTableBody');
+            const emptyState = document.getElementById('cartEmptyState');
+            const cartContent = document.getElementById('cartContent');
+            const totalEl = document.getElementById('cartTotal');
+            
+            const t = translations[state.lang];
+            const currInfo = currencies[state.currency];
+
+            if (state.cart.length === 0) {
+                emptyState.classList.remove('d-none');
+                cartContent.classList.add('d-none');
+                totalEl.innerText = `${currInfo.symbol}0`;
+                return;
+            }
+
+            emptyState.classList.add('d-none');
+            cartContent.classList.remove('d-none');
+
+            tbody.innerHTML = '';
+            let total = 0;
+
+            state.cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                const displayPrice = (item.price * currInfo.rate).toFixed(currInfo.decimals);
+                const displayTotal = (itemTotal * currInfo.rate).toFixed(currInfo.decimals);
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="d-flex align-items-center gap-3">
+                            <img src="${item.img}" class="cart-item-img">
+                            <div>
+                                <div class="fw-bold small">${item.name}</div>
+                                <div class="text-warning small">${currInfo.symbol}${displayPrice}</div>
+                            </div>
+                        </td>
+                        <td width="100">
+                            <div class="quantity-wrapper">
+                                <button class="quantity-btn" onclick="updateQty(${item.id}, -1)">-</button>
+                                <input type="text" class="quantity-input" value="${item.qty}" readonly>
+                                <button class="quantity-btn" onclick="updateQty(${item.id}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td class="text-end pe-3">
+                            ${currInfo.symbol}${displayTotal}
+                            <br>
+                            <i class="bi bi-trash small text-muted" style="cursor:pointer" onclick="removeFromCart(${item.id})"></i>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            totalEl.innerText = `${currInfo.symbol}${(total * currInfo.rate).toFixed(currInfo.decimals)}`;
+        }
+
+        function updateQty(id, change) {
+            const item = state.cart.find(i => i.id === id);
+            if (item) {
+                item.qty += change;
+                if (item.qty <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        // --- 8. BUY FLOW & WHATSAPP ---
+
+        function buyProduct(id) {
+            state.cart = [];
+            const product = products.find(p => p.id === id);
+            state.cart.push({ ...product, qty: 1 });
+            updateCartUI();
+            openUserDetailsModal();
+        }
+
+        function openUserDetailsModal() {
+            if (state.cart.length === 0) {
+                alert("Cart is empty!");
+                return;
+            }
+            const cartModalEl = document.getElementById('cartModal');
+            const cartModalInstance = bootstrap.Modal.getInstance(cartModalEl);
+            if(cartModalInstance) cartModalInstance.hide();
+
+            new bootstrap.Modal(document.getElementById('userDetailsModal')).show();
+        }
+
+        function processOrder() {
+            const t = translations[state.lang];
+            const currInfo = currencies[state.currency];
+            
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            const address = document.getElementById('userAddress').value;
+
+            if(!name || !phone || !address) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            let message = `*New Order from Website*%0A%0A`;
+            message += `*Customer Details:*%0A`;
+            message += `Name: ${name}%0A`;
+            message += `Phone: ${phone}%0A`;
+            message += `Address: ${address}%0A%0A`;
+            
+            message += `*Order Items:*%0A`;
+            let total = 0;
+
+            state.cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                const displayTotal = (itemTotal * currInfo.rate).toFixed(currInfo.decimals);
+                message += `• ${item.name} (Qty: ${item.qty}) - ${currInfo.symbol}${displayTotal}%0A`;
+            });
+
+            const finalTotal = (total * currInfo.rate).toFixed(currInfo.decimals);
+            message += `%0A*Grand Total: ${currInfo.symbol}${finalTotal}*`;
+
+            const whatsappUrl = `https://wa.me/?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+
+            const userDetailsEl = document.getElementById('userDetailsModal');
+            const userDetailsInstance = bootstrap.Modal.getInstance(userDetailsEl);
+            userDetailsInstance.hide();
+            
+            state.cart = [];
+            updateCartUI();
+            document.getElementById('orderForm').reset();
+        }
+
+        // --- 9. CUSTOMIZATION FORM ---
+        function submitCustomization() {
+            const name = document.getElementById('customName').value;
+            const product = document.getElementById('customProduct').value;
+            const phone = document.getElementById('customPhone').value;
+            const address = document.getElementById('customAddress').value;
+            const type = document.getElementById('customType').value;
+            const message = document.getElementById('customMessage').value;
+
+            if(!name || !message || !phone) {
+                alert("Please fill required fields.");
+                return;
+            }
+
+            let whatsappMsg = `*Customization Request*%0A%0A`;
+            whatsappMsg += `Name: ${name}%0A`;
+            if(product) whatsappMsg += `Product: ${product}%0A`;
+            whatsappMsg += `Phone: ${phone}%0A`;
+            whatsappMsg += `Address: ${address}%0A`;
+            whatsappMsg += `Type: ${type}%0A`;
+            whatsappMsg += `Request: ${message}%0A`;
+
+            const whatsappUrl = `https://wa.me/?text=${whatsappMsg}`;
+            window.open(whatsappUrl, '_blank');
+            document.getElementById('customForm').reset();
+        }
+
+        // --- 10. PRODUCT MODAL ---
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            const currInfo = currencies[state.currency];
+            
+            document.getElementById('modalImg').src = product.img;
+            document.getElementById('modalTitle').innerText = product.name;
+            document.getElementById('modalPrice').innerText = `${currInfo.symbol}${(product.price * currInfo.rate).toFixed(currInfo.decimals)}`;
+            document.getElementById('modalDesc').innerText = product.desc; 
+            
+            const t = translations[state.lang];
+            
+            const btnAdd = document.getElementById('modalAddBtn');
+            btnAdd.onclick = function() {
+                addToCart(product.id);
+                const modalEl = document.getElementById('productModal');
+                const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                modalInstance.hide();
+            };
+
+            const btnBuy = document.getElementById('modalBuyBtn');
+            btnBuy.onclick = function() {
+                const modalEl = document.getElementById('productModal');
+                const modalInstance = bootstrap.Modal.getInstance(modalEl);
+                modalInstance.hide();
+                buyProduct(product.id); 
+            };
+
+            new bootstrap.Modal(document.getElementById('productModal')).show();
+        }
+
+    </script>
+</body>
+</html>
